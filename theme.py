@@ -262,10 +262,91 @@ td[style*="font-size:9px"], td[style*="font-size: 9px"] { font-size:11px !import
 p[style*="font-size:10px"], p[style*="font-size: 10px"],
 div[style*="font-size:10px"], div[style*="font-size: 10px"],
 span[style*="font-size:10px"], span[style*="font-size: 10px"] { font-size:11.5px !important; }
+
+/* ════ Contrast fixes (Nov 2026 audit) ════ */
+/* Selected tab: dark text on the gold pill, on every page */
+.stTabs [aria-selected="true"] p, .stTabs [aria-selected="true"] span,
+.stTabs [aria-selected="true"]:hover p {
+    color:#241a08 !important; -webkit-text-fill-color:#241a08 !important; text-shadow:none !important;
+}
+/* Buttons: text fill follows the button's own text colour (some pages forced black) */
+.stButton>button, .stButton>button *, .stFormSubmitButton>button, .stFormSubmitButton>button *,
+.stDownloadButton>button, .stDownloadButton>button * { -webkit-text-fill-color:currentColor !important; }
+.stButton>button[kind="secondary"], .stButton>button[kind="secondary"] p { color:var(--gold-bright) !important; }
+.stButton>button[kind="secondary"]:hover, .stButton>button[kind="secondary"]:hover p { color:#fff4d6 !important; }
+.stButton>button:disabled, .stButton>button:disabled p {
+    background:rgba(120,120,120,0.18) !important; color:rgba(245,239,224,0.55) !important;
+}
+[data-testid="stSidebar"] .stButton>button, [data-testid="stSidebar"] .stButton>button p { color:var(--gold-bright) !important; }
+/* Dropdown lists: dark list so the cream option text is readable */
+[data-baseweb="popover"] ul, [data-baseweb="popover"] [role="listbox"] { background:rgba(8,14,10,0.98) !important; }
+[data-baseweb="popover"] li, [data-baseweb="popover"] li * { color:var(--ink) !important; }
+[data-baseweb="popover"] li:hover, [data-baseweb="popover"] li[aria-selected="true"] { background:rgba(201,164,92,0.22) !important; }
+[data-baseweb="popover"] li:hover *, [data-baseweb="popover"] li[aria-selected="true"] * { color:var(--gold-bright) !important; }
+/* Fields Streamlit leaves in its default dark grey */
+[data-testid="stDateInput"] input, [data-testid="stTimeInput"] input {
+    color:var(--ink) !important; -webkit-text-fill-color:var(--ink) !important; background:var(--surface) !important;
+}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color:var(--muted) !important; }
+.sec-label {
+    color:var(--gold-bright) !important; font-family:'Rajdhani',sans-serif !important; font-size:12px !important;
+    font-weight:700 !important; letter-spacing:0.12em !important; text-transform:uppercase !important; margin:10px 0 4px !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+    background:rgba(201,164,92,0.18) !important; color:var(--gold-bright) !important; border:1px solid var(--gold-dim) !important;
+}
+[data-testid="stMarkdownContainer"] code { color:#9fe0b4 !important; background:rgba(8,14,10,0.85) !important; }
+/* Alerts: Streamlit 1.4x no longer sets [kind=...]; style by content test-id */
+div[data-testid="stAlert"]:has([data-testid="stAlertContentError"])   { background:var(--danger-bg) !important;  border-left:3px solid var(--danger) !important; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { background:var(--success-bg) !important; border-left:3px solid var(--success) !important; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { background:var(--warning-bg) !important; border-left:3px solid var(--warning) !important; }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"])    { background:rgba(10,24,20,0.94) !important; border-left:3px solid var(--sage) !important; }
+[data-testid="stAlertContentError"] p, [data-testid="stAlertContentError"] div   { color:#ffbdbd !important; }
+[data-testid="stAlertContentSuccess"] p, [data-testid="stAlertContentSuccess"] div { color:#b8f0c8 !important; }
+[data-testid="stAlertContentWarning"] p, [data-testid="stAlertContentWarning"] div { color:#f5da9e !important; }
+[data-testid="stAlertContentInfo"] p, [data-testid="stAlertContentInfo"] div    { color:#c9f0d6 !important; }
+/* Hide the zero-height helper frame used to close the sidebar */
+div[data-testid="stElementContainer"]:has(iframe[srcdoc*="aieds_sidebar_closer"]),
+.element-container:has(iframe[srcdoc*="aieds_sidebar_closer"]) { display:none !important; }
 </style>
 """
+
+
+# Closes the sidebar once each time a page is opened (login or st.switch_page).
+# Streamlit applies initial_sidebar_state only on the browser's first load, so
+# pages reached after login would otherwise open with the sidebar expanded.
+# Reruns of the same page do nothing, so a sidebar the user opens stays open.
+_SIDEBAR_CLOSER = """
+<script>
+(function () {
+  const w = window.parent, d = w.document, path = w.location.pathname;
+  if (w.__aiedsSidebarPath === path) return;
+  w.__aiedsSidebarPath = path;
+  let tries = 0;
+  const t = setInterval(function () {
+    tries += 1;
+    const sb = d.querySelector('section[data-testid="stSidebar"]');
+    if (sb && sb.getAttribute('aria-expanded') === 'true') {
+      const btn = d.querySelector('[data-testid="stSidebarCollapseButton"] button, [data-testid="stSidebarHeader"] button');
+      if (btn) { btn.click(); clearInterval(t); return; }
+    }
+    if ((sb && sb.getAttribute('aria-expanded') === 'false') || tries > 40) clearInterval(t);
+  }, 100);
+})();
+</script>
+"""
+
+
+def _close_sidebar_once():
+    try:
+        import streamlit.components.v1 as components
+        components.html(_SIDEBAR_CLOSER.replace("<script>", '<script title="aieds_sidebar_closer">'),
+                        height=0)
+    except Exception:
+        pass
 
 
 def inject_theme_polish():
     """Call once near the top of a page, after its own CSS block."""
     st.markdown(_POLISH_CSS, unsafe_allow_html=True)
+    _close_sidebar_once()

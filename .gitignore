@@ -39,3 +39,9 @@ static/images/
 *.bak
 AIEDS_V2/
 *.bundle
+
+# Files set aside for manual deletion
+_to_delete/
+
+# Generated cadet list with starting passwords
+students_vark.csv

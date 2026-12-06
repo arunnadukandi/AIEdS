@@ -39,7 +39,7 @@ inject_theme_polish()
 # --- 🛡️ SECTION 2: MAIN ADMIN INTERFACE ---
 st.title("🛡️ AIEdS Administrative Control")
 
-tabs = st.tabs(["📝 Question Bank Manager", "💬 Feedback Analyzer", "📊 System Overview"])
+tabs = st.tabs(["📝 Question Bank Manager", "💬 Feedback Analyzer", "🎓 Term Upgrade Requests", "📊 System Overview"])
 
 # --- TAB 1: QUESTION BANK (UPDATED WITH SUBJECT DROPDOWN) ---
 with tabs[0]:
@@ -206,8 +206,89 @@ with tabs[1]:
     else:
         st.warning("Semantic Cache DB not found. Ensure students have used the chat.")
 
-# --- TAB 3: SYSTEM OVERVIEW ---
+# --- TAB 3: TERM UPGRADE REQUESTS ---
 with tabs[2]:
+    st.header("Cadet Term / Stream Upgrade Requests")
+    STREAM_LABELS = {"ACE": "ACE — Applied Electronics & Communication Engineering",
+                      "ECE": "ECE — Electronics & Communication Engineering",
+                      "ME":  "ME  — Mechanical Engineering"}
+    try:
+        with sqlite3.connect(DB_PATH) as conn:
+            pending_rows = conn.execute("""
+                SELECT tur.id, u.full_name, u.username, tur.current_term,
+                       tur.requested_term, tur.requested_stream, tur.created_at
+                FROM term_upgrade_requests tur
+                JOIN users u ON u.id = tur.cadet_id
+                WHERE tur.status = 'pending'
+                ORDER BY tur.created_at ASC
+            """).fetchall()
+
+        if not pending_rows:
+            st.info("No pending term upgrade requests.")
+        else:
+            st.caption(f"{len(pending_rows)} request(s) awaiting review.")
+            for req_id, full_name, username, cur_term, req_term, req_stream, created_at in pending_rows:
+                with st.expander(f"{full_name} ({username}) — {cur_term} → {req_term}"):
+                    c1, c2 = st.columns(2)
+                    with c1:
+                        st.write(f"**Current Term:** {cur_term}")
+                        st.write(f"**Requested Term:** {req_term}")
+                    with c2:
+                        st.write(f"**Requested Stream:** {STREAM_LABELS.get(req_stream, req_stream or '—')}")
+                        st.write(f"**Submitted:** {created_at}")
+
+                    ac1, ac2 = st.columns(2)
+                    with ac1:
+                        if st.button("✅ Approve", key=f"approve_{req_id}", use_container_width=True, type="primary"):
+                            with sqlite3.connect(DB_PATH) as conn:
+                                cadet_id = conn.execute(
+                                    "SELECT cadet_id FROM term_upgrade_requests WHERE id=?", (req_id,)
+                                ).fetchone()[0]
+                                if req_stream:
+                                    conn.execute("UPDATE users SET term=?, stream=? WHERE id=?",
+                                                 (req_term, req_stream, cadet_id))
+                                else:
+                                    conn.execute("UPDATE users SET term=? WHERE id=?",
+                                                 (req_term, cadet_id))
+                                conn.execute(
+                                    "UPDATE term_upgrade_requests SET status='approved', reviewed_at=datetime('now') WHERE id=?",
+                                    (req_id,))
+                                conn.commit()
+                            st.success(f"Approved — {full_name} is now {req_term}.")
+                            st.rerun()
+                    with ac2:
+                        if st.button("❌ Reject", key=f"reject_{req_id}", use_container_width=True):
+                            with sqlite3.connect(DB_PATH) as conn:
+                                conn.execute(
+                                    "UPDATE term_upgrade_requests SET status='rejected', reviewed_at=datetime('now') WHERE id=?",
+                                    (req_id,))
+                                conn.commit()
+                            st.warning(f"Rejected request from {full_name}.")
+                            st.rerun()
+
+        st.divider()
+        st.subheader("Review History")
+        with sqlite3.connect(DB_PATH) as conn:
+            history_df = pd.read_sql_query("""
+                SELECT u.full_name AS "Cadet", u.username AS "Academy No.",
+                       tur.current_term AS "From", tur.requested_term AS "Requested",
+                       tur.requested_stream AS "Stream", tur.status AS "Status",
+                       tur.reviewed_at AS "Reviewed At"
+                FROM term_upgrade_requests tur
+                JOIN users u ON u.id = tur.cadet_id
+                WHERE tur.status != 'pending'
+                ORDER BY tur.reviewed_at DESC
+                LIMIT 100
+            """, conn)
+        if history_df.empty:
+            st.caption("No reviewed requests yet.")
+        else:
+            st.dataframe(history_df, use_container_width=True)
+    except Exception as e:
+        st.error(f"Could not load term upgrade requests: {e}")
+
+# --- TAB 4: SYSTEM OVERVIEW ---
+with tabs[3]:
     st.header("Database Overview")
     try:
         with sqlite3.connect(DB_PATH) as conn:

@@ -6,7 +6,7 @@ import numpy as np
 import fitz  # PyMuPDF
 import re
 import base64
-from sentence_transformers import SentenceTransformer
+# sentence_transformers (and torch) is imported only when a PDF is indexed — see load_embedder_model()
 
 # ── 1. CONFIGURATION ──────────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +20,7 @@ def load_embedder_model():
         device = 'cuda' if torch.cuda.is_available() else 'cpu'
     except Exception:
         device = 'cpu'
+    from sentence_transformers import SentenceTransformer
     return SentenceTransformer(target, device=device)
 
 def universal_cleaner(text):
@@ -144,7 +145,7 @@ section[data-testid="stSidebar"] > div:first-child > div:first-child ul {{ displ
 /* ── VIBRANT PROCESS BUTTON (Total Visibility) ── */
 div[data-testid="stFormSubmitButton"] > button, .stButton > button {{
     background: linear-gradient(90deg, #c9a45c 0%, #f5d98a 50%, #c9a45c 100%) !important;
-    color: #000000 !important; -webkit-text-fill-color: #000000 !important;
+    color: #241a08 !important;
     font-family: 'Cinzel', serif !important; font-weight: 900 !important;
     font-size: 17px !important; letter-spacing: 0.12em !important;
     border: none !important; border-radius: 10px !important; height: 54px !important;
@@ -211,9 +212,8 @@ div[data-testid="stAlert"][kind="success"] p {{ color: #00ff88 !important; font-
 
 /* 3. Styling for the Selected Tab */
 .stTabs [aria-selected="true"] p {{
-    color: #f5d98a !important;          /* Bright Vibrant Gold */
-    font-weight: 900 !important;         /* Max Boldness */
-    text-shadow: 0 0 15px rgba(245, 217, 138, 0.6) !important; /* Glow effect */
+    color: #241a08 !important;          /* dark text on the gold pill (theme.py) */
+    font-weight: 900 !important;
 }}
 
 /* 4. The moving indicator line under the tab */
@@ -569,11 +569,12 @@ with tab2:
         MAX_SHEET_PAGES = 4   # cadet answer pages sent to the grader
         MAX_KEY_PAGES   = 2   # answer-key pages sent to the grader
 
+        @st.cache_data(ttl=120, show_spinner=False)   # check Ollama at most every 2 min, not on every click
         def _detect_vm():
             try:
                 from ollama import Client
                 from httpx import Timeout
-                cl = Client(host="http://127.0.0.1:11434", timeout=Timeout(10.0))
+                cl = Client(host="http://127.0.0.1:11434", timeout=Timeout(2.0))
                 ml = cl.list()
                 names = [getattr(m,"model",None) or m.get("model","")
                          for m in (ml.models if hasattr(ml,"models") else ml.get("models",[]))]
@@ -1071,6 +1072,6 @@ with tab3:
         st.markdown("""
         <div class="glass-card">
             <p style='font-family:Rajdhani,sans-serif;font-size:14px;
-               color:rgba(201,164,92,.50);text-align:center;padding:10px 0;'>
+               color:rgba(240,217,160,.90);text-align:center;padding:10px 0;'>
                Term directory has not been initialized yet.</p>
         </div>""", unsafe_allow_html=True)

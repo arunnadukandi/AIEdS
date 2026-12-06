@@ -16,14 +16,14 @@ from theme import inject_theme_polish
 DB_PATH  = os.path.join(BASE_DIR, "sahayak.db")
 
 # --- STREAM → TERM MAPPING ---
-# ACE = Automation & Control Engineering
+# ACE = Applied Electronics & Communication Engineering
 # ECE = Electronics & Communication Engineering
-# NE  = Naval Engineering
+# ME  = Mechanical Engineering (was NE, renamed Dec 2026)
 ALL_TERMS = [f"Term_{i}" for i in range(1, 9)]
 STREAM_TERMS = {
     "ACE": ALL_TERMS,
     "ECE": ALL_TERMS,
-    "NE":  ALL_TERMS,
+    "ME":  ALL_TERMS,
 }
 SECTIONS = ["Section A", "Section B", "Section C", "Section D"]
 
@@ -46,7 +46,7 @@ def create_tables():
         existing_cols = [r[1] for r in c.execute("PRAGMA table_info(users)").fetchall()]
         for col, definition in [
             ("salt",     "TEXT NOT NULL DEFAULT ''"),
-            ("stream",   "TEXT NOT NULL DEFAULT ''"),   # ACE / ECE / NE
+            ("stream",   "TEXT NOT NULL DEFAULT ''"),   # ACE / ECE / ME
             ("category", "TEXT NOT NULL DEFAULT ''"),   # kept for backward-compat; unused
             ("term",     "TEXT NOT NULL DEFAULT ''"),
             ("section",  "TEXT NOT NULL DEFAULT ''"),
@@ -76,6 +76,16 @@ def create_tables():
                 reviewed_at    TEXT,
                 FOREIGN KEY (cadet_id) REFERENCES users(id)
             )""")
+        # requested_stream: only set when requested_term != Term_1 — branch
+        # allocation happens from Term 2 onward, submitted alongside the
+        # term-upgrade request and applied to users.stream on approval.
+        existing_tur_cols = [r[1] for r in c.execute("PRAGMA table_info(term_upgrade_requests)").fetchall()]
+        if "requested_stream" not in existing_tur_cols:
+            c.execute("ALTER TABLE term_upgrade_requests ADD COLUMN requested_stream TEXT NOT NULL DEFAULT ''")
+
+        # Stream NE was renamed ME (Mechanical Engineering) — move old values over
+        c.execute("UPDATE users SET stream='ME' WHERE stream='NE'")
+        c.execute("UPDATE term_upgrade_requests SET requested_stream='ME' WHERE requested_stream='NE'")
 
         # --- session_tokens: one active token per user, invalidated on logout ---
         c.execute("""
@@ -140,8 +150,12 @@ def authenticate(username: str, password: str, role: str):
 def sign_up_cadet(username, password, full_name, stream, term, section):
     if len(password) < 6:
         return False, "Password must be at least 6 characters."
-    if not stream or not term or not section:
-        return False, "Please select stream, term and section."
+    if not term or not section:
+        return False, "Please select term and section."
+    # Branch/stream is only allocated from Term 2 onward — Term 1 cadets are
+    # not yet assigned a branch, so don't require one for them.
+    if term != "Term_1" and not stream:
+        return False, "Please select your branch/stream."
     # Academy number format: XXXX-X-XXX  e.g. 4736-C-110
     if not re.match(r"^\d{4}-[A-Za-z]{1}-\d{3}$", username):
         return False, "Invalid format. Use XXXX-X-XXX (e.g. 4736-C-110)."
@@ -666,19 +680,24 @@ with right_col:
 
             # --- CADET SIGN-UP ---
             if s_role == "student":
-                s_stream = st.selectbox(
-                    "Stream",
-                    list(STREAM_TERMS.keys()),
-                    format_func=lambda x: {"ACE": "ACE — Automation & Control Engineering",
-                                           "ECE": "ECE — Electronics & Communication Engineering",
-                                           "NE":  "NE  — Naval Engineering"}.get(x, x),
-                    key="ss_stream_student"
-                )
                 s_term = st.selectbox(
                     "Current Term",
-                    STREAM_TERMS[st.session_state.get("ss_stream_student", "ACE")],
+                    ALL_TERMS,
                     key="st_student"
                 )
+                # Branch/stream isn't allocated until Term 2 — don't ask a
+                # Term 1 cadet to pick one they haven't been assigned yet.
+                if s_term != "Term_1":
+                    s_stream = st.selectbox(
+                        "Stream",
+                        list(STREAM_TERMS.keys()),
+                        format_func=lambda x: {"ACE": "ACE — Applied Electronics & Communication Engineering",
+                                               "ECE": "ECE — Electronics & Communication Engineering",
+                                               "ME":  "ME  — Mechanical Engineering"}.get(x, x),
+                        key="ss_stream_student"
+                    )
+                else:
+                    st.session_state.pop("ss_stream_student", None)
 
                 with st.form("signup_form_student"):
                     s_name = st.text_input("Full Name", placeholder="e.g. Arjun Kumar", key="sn_student")
@@ -689,8 +708,8 @@ with right_col:
 
                     if st.form_submit_button("Create Cadet Account"):
                         s_name, s_user = s_name.strip(), s_user.strip()
-                        final_stream = st.session_state.get("ss_stream_student", "ACE")
                         final_term   = st.session_state.get("st_student", "Term_1")
+                        final_stream = st.session_state.get("ss_stream_student", "") if final_term != "Term_1" else ""
 
                         if not s_name or not s_user or not s_pass:
                             cadet_msg.error("Please fill in all fields.")

@@ -1,21 +1,25 @@
 """
-subject_catalog.py — single source of truth for "is this subject ready to show
-a cadet?" A subject is ready only when BOTH:
-  1. A textbook is indexed for it (a *_faiss.index file exists under
-     user_profiles/<Term>/), and
-  2. The question bank (quiz_bank.json) has at least one question tagged to
-     that subject for that same term.
+subject_catalog.py — single source of truth for "which subjects/manuals exist
+for this term?" Two tiers, deliberately not collapsed into one:
 
-Every student-facing page that lists or selects a subject (student.py's
-Subject/Subject Manual dropdowns, and by extension _quiz.py, chatbot.py and
-study_materials.py which all consume the subject chosen there) should filter
-through get_ready_subjects() so a subject only ever appears once both the
-book and its QB are actually usable.
+  - build_subject_manuals(): a subject is listed as soon as a textbook is
+    indexed for it (a *_faiss.index file exists under user_profiles/<Term>/).
+    This is what gates student.py's Subject/Subject Manual dropdowns, and by
+    extension study_materials.py and chatbot.py — reading a book and asking
+    the AI Assistant about it don't need quiz questions to work, so an
+    instructor's upload is usable by cadets the moment it's indexed, without
+    waiting on an admin to also add a question bank for it.
+
+  - get_ready_subjects(): the stricter book-AND-QB-coverage check, for
+    Adaptive Quiz only (_quiz.py) — a quiz genuinely cannot function without
+    at least one question, so that page checks quiz_bank.json coverage
+    itself rather than relying on the dashboard's subject list.
 
 Usage (from pages/*.py):
     import sys, os
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from subject_catalog import get_ready_subjects
+    from subject_catalog import build_subject_manuals   # for browsing/chat
+    from subject_catalog import get_ready_subjects       # for quiz-gated pages only
 """
 import os
 import re

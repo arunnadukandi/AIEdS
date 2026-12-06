@@ -7,17 +7,47 @@ st.set_page_config(page_title="IEAS - Profile", layout="centered",
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 from theme import inject_theme_polish
+from vark_support import get_vark_style, vark_label, VARK_ICONS
 DB_PATH  = os.path.join(BASE_DIR, "sahayak.db")
 
 if "role" not in st.session_state or st.session_state.role != "student":
     st.switch_page("login.py")
     st.stop()
 
+ALL_TERMS = [f"Term_{i}" for i in range(1, 9)]
+STREAM_OPTIONS = ["ACE", "ECE", "ME"]
+STREAM_LABELS = {"ACE": "ACE — Applied Electronics & Communication Engineering",
+                 "ECE": "ECE — Electronics & Communication Engineering",
+                 "ME":  "ME  — Mechanical Engineering"}
+
 def hash_password(p, salt=""): return hashlib.sha256((salt + p).encode()).hexdigest()
 def make_salt(): return base64.b64encode(os.urandom(16)).decode()
 
+def init_upgrade_table():
+    with sqlite3.connect(DB_PATH) as conn:
+        c = conn.cursor()
+        c.execute("""CREATE TABLE IF NOT EXISTS term_upgrade_requests (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            cadet_id       INTEGER NOT NULL,
+            current_term   TEXT    NOT NULL,
+            requested_term TEXT    NOT NULL,
+            status         TEXT    NOT NULL DEFAULT 'pending',
+            created_at     TEXT    NOT NULL DEFAULT (datetime('now')),
+            reviewed_at    TEXT,
+            FOREIGN KEY (cadet_id) REFERENCES users(id)
+        )""")
+        try:
+            c.execute("ALTER TABLE term_upgrade_requests ADD COLUMN requested_stream TEXT NOT NULL DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass
+        conn.commit()
+init_upgrade_table()
+
 cadet_name = st.session_state.get("full_name", st.session_state.get("username","Cadet"))
 cadet_id   = st.session_state.get("username","—")
+cadet_term   = st.session_state.get("term", "") or "Term_1"
+cadet_stream = st.session_state.get("stream", "")
+cadet_vark   = get_vark_style(cadet_id)
 
 st.markdown("""
 <style>
@@ -101,9 +131,33 @@ st.markdown(f"""
     </tr>
     <tr>
         <td style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:0.22em;
-                   color:#c9a45c; text-transform:uppercase; padding:12px 0;">Role</td>
+                   color:#c9a45c; text-transform:uppercase; padding:12px 0;
+                   border-bottom:1px solid rgba(201,164,92,0.10);">Role</td>
         <td style="font-family:'Cormorant Garamond',serif; font-size:17px;
-                   color:white; padding:12px 0;">Student</td>
+                   color:white; padding:12px 0; border-bottom:1px solid rgba(201,164,92,0.10);">Student</td>
+    </tr>
+    <tr>
+        <td style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:0.22em;
+                   color:#c9a45c; text-transform:uppercase; padding:12px 0;
+                   border-bottom:1px solid rgba(201,164,92,0.10);">Current Term</td>
+        <td style="font-family:'Cormorant Garamond',serif; font-size:17px;
+                   color:white; padding:12px 0; border-bottom:1px solid rgba(201,164,92,0.10);">
+                   {cadet_term.replace("_", " ")}</td>
+    </tr>
+    <tr>
+        <td style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:0.22em;
+                   color:#c9a45c; text-transform:uppercase; padding:12px 0;
+                   border-bottom:1px solid rgba(201,164,92,0.10);">Stream</td>
+        <td style="font-family:'Cormorant Garamond',serif; font-size:17px;
+                   color:white; padding:12px 0; border-bottom:1px solid rgba(201,164,92,0.10);">
+                   {STREAM_LABELS.get(cadet_stream, "Not yet assigned" if not cadet_stream else cadet_stream)}</td>
+    </tr>
+    <tr>
+        <td style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:0.22em;
+                   color:#c9a45c; text-transform:uppercase; padding:12px 0;">Learning Style</td>
+        <td style="font-family:'Cormorant Garamond',serif; font-size:17px;
+                   color:white; padding:12px 0;">
+                   {VARK_ICONS.get(cadet_vark, "")} {vark_label(cadet_vark)}</td>
     </tr>
 </table>
 </div>
@@ -140,3 +194,71 @@ with st.form("pf"):
                     st.error("Current password is incorrect.")
         else:
             st.warning("Please enter your current password.")
+
+# ── Request Term Upgrade ─────────────────────────────────────────────────────
+st.markdown("""
+<p style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:0.35em;
+   color:#c9a45c; text-transform:uppercase; text-align:center; margin:32px 0 16px;">
+   🎓 &nbsp; Request Term Upgrade
+</p>
+""", unsafe_allow_html=True)
+
+with sqlite3.connect(DB_PATH) as conn:
+    pending = conn.execute(
+        "SELECT requested_term, requested_stream, created_at FROM term_upgrade_requests "
+        "WHERE cadet_id=? AND status='pending' ORDER BY created_at DESC LIMIT 1",
+        (st.session_state.user_id,)
+    ).fetchone()
+    last_reviewed = conn.execute(
+        "SELECT requested_term, requested_stream, status, reviewed_at FROM term_upgrade_requests "
+        "WHERE cadet_id=? AND status!='pending' ORDER BY reviewed_at DESC LIMIT 1",
+        (st.session_state.user_id,)
+    ).fetchone()
+
+if pending:
+    req_term, req_stream, req_at = pending
+    stream_txt = f" &nbsp;·&nbsp; Stream: {STREAM_LABELS.get(req_stream, req_stream)}" if req_stream else ""
+    st.markdown(f"""
+    <div style="background:rgba(4,8,20,0.96); border:1px solid rgba(232,160,32,0.55);
+                border-left:3px solid #e8a020; border-radius:10px; padding:16px 20px; margin-bottom:8px;">
+        <div style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:0.14em;
+                    color:#ffcb6b; text-transform:uppercase; margin-bottom:6px;">⏳ Pending Review</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:15px; color:rgba(245,233,200,0.90);">
+            Requested Term: {req_term.replace("_"," ")}{stream_txt}<br>
+            <span style="font-size:12px; color:rgba(245,233,200,0.55);">Submitted {req_at} — awaiting admin approval.</span>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+elif cadet_term == "Term_8":
+    st.info("You're already at the final term — no further upgrade available.")
+else:
+    if last_reviewed:
+        rt_term, rt_stream, rt_status, rt_at = last_reviewed
+        if rt_status == "rejected":
+            st.markdown(f"""
+            <div style="background:rgba(4,8,20,0.96); border:1px solid rgba(255,90,90,0.55);
+                        border-left:3px solid #ff5a5a; border-radius:10px; padding:12px 18px; margin-bottom:14px;
+                        font-family:'Cormorant Garamond',serif; font-size:14px; color:rgba(255,150,150,0.90);">
+                Your last request (Term {rt_term.replace("_"," ")}) was not approved on {rt_at}. You may submit a new one below.
+            </div>
+            """, unsafe_allow_html=True)
+
+    upgrade_options = [t for t in ALL_TERMS if t > cadet_term]  # lexicographic works: Term_1 < Term_2 < ...
+    with st.form("term_upgrade_form"):
+        req_term = st.selectbox("Requested Term", upgrade_options, key="req_term_sel")
+        req_stream = ""
+        if req_term != "Term_1":
+            req_stream = st.selectbox(
+                "Stream (as allotted)", STREAM_OPTIONS,
+                format_func=lambda x: STREAM_LABELS.get(x, x), key="req_stream_sel"
+            )
+        if st.form_submit_button("Submit Upgrade Request", use_container_width=True):
+            with sqlite3.connect(DB_PATH) as conn:
+                conn.execute(
+                    "INSERT INTO term_upgrade_requests (cadet_id, current_term, requested_term, requested_stream) "
+                    "VALUES (?, ?, ?, ?)",
+                    (st.session_state.user_id, cadet_term, req_term, req_stream)
+                )
+                conn.commit()
+            st.success(f"Request submitted for {req_term.replace('_',' ')} — an admin will review it shortly.")
+            st.rerun()

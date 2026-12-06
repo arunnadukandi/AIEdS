@@ -1,0 +1,292 @@
+Course Code,Course Name,Streams,Semester,Mapped By,Videos,Approved By,Approved On
+AE2EDV,Electronic Devices,ACE,2,syllabus,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE2FME,Fundamentals of Mechanical Engineering,ACE,2,syllabus,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE2MA2,Engineering Mathematics II,ACE,2,syllabus,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE2PH2,Engineering Physics II,ACE,2,syllabus,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3CAR,Computer Architecture,ACE,3,syllabus,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3CTE,Common Test Equipment,ACE,3,syllabus,9,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3CTT,Electrical Circuit Theory,ACE,3,syllabus,31,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3ELP,Electrical Practices,ACE,3,syllabus,23,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3INC,Instrumentation & Control,ACE,3,syllabus,62,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3MA3,Engineering Mathematics - III and Statistics,ACE,3,syllabus,86,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE3SGS,Basics of Signals & Systems,ACE,3,syllabus,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE4ACT,Analog Circuits,ACE,4,syllabus,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE4DSD,Basics of Digital System Design,ACE,4,syllabus,29,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE4DSP,Applied Digital Signal Processing,ACE,4,syllabus,33,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE4FEM,Fundamentals of Electrical Machines,ACE,4,syllabus,72,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE4PRT,Applied Probability Theory & Stochastic Process,ACE,4,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE5CEG,Communication Engineering,ACE,5,syllabus,48,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE5EMW,Electromagnetic Waves,ACE,5,syllabus,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE5ITC,Information Theory and Coding,ACE,5,syllabus,40,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE5MCS,Microcontrollers,ACE,5,syllabus,61,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE6ANT,Antenna Theory,ACE,6,syllabus,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE6DCN,Data Communication and Networking,ACE,6,syllabus,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE6EBS,Embedded Systems,ACE,6,syllabus,25,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE6SIF,INTRODUCTION TO SYSTEM INTERFACE (CAAIO),ACE,6,syllabus,23,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE7AIM,Artificial Intelligence and Machine Learning,ACE,7,syllabus,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE7MTR,Microwave Theory and Radar,ACE,7,syllabus,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE7PPM,Principles & Practice of Management,ACE,7,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE7PSE,Power System Engineering,ACE,7,syllabus,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8MEG,Marine Engineering,ACE,8,syllabus,21,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8NAR,Naval Architecture,ACE,8,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8NBD,"Nuclear, Biological, Chemical Damage Control and Fire Fighting",ACE,8,syllabus,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8NWK,Naval Watch Keeping including General Navigation,ACE,8,syllabus,40,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8PGD,Electrical Engineering and PGD,ACE,8,syllabus,46,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8SNW,Seamanship and Naval Warfare,ACE,8,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8STS,Sail Training Onboard STS,ACE,8,syllabus,9,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE8TOS,Theory of Safety,ACE,8,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1CE1,Communicative English - I,ACE / ECE / ME,1,syllabus,41,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1CHE,Engineering Chemistry,ACE / ECE / ME,1,syllabus,86,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1CPR,Computer Programming,ACE / ECE / ME,1,syllabus,63,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1EGP,Engineering Graphics,ACE / ECE / ME,1,syllabus,57,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1EN1,Communicative English I,ACE / ECE / ME,1,syllabus,41,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1MA1,Engineering Mathematics I,ACE / ECE / ME,1,syllabus,63,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1NS1,Nautical Sciences I,ACE / ECE / ME,1,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS1PH1,Engineering Physics I,ACE / ECE / ME,1,syllabus,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS2EN2,Communicative English II,ACE / ECE / ME,2,syllabus,30,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS2EVS,Environmental Sciences,ACE / ECE / ME,2,syllabus,8,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS2MMH,Military History & Maritime Heritage,ACE / ECE / ME,2,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS2NS2,Nautical Sciences II,ACE / ECE / ME,2,syllabus,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+CS3FIC,Fundamentals of Indian Constitution,ACE / ECE / ME,3,syllabus,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC2BEE,Basics of Electrical Engineering,ECE,2,syllabus,30,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC2EDS,Electronic Devices,ECE,2,syllabus,48,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC2EMS,INTRODUCTION TO ENGINEERING MATERIAL SCIENCE,ECE,2,syllabus,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC2FME,Fundamentals of Mechanical Engineering,ECE,2,syllabus,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC2MA2,Engineering Mathematics II,ECE,2,syllabus,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3CAR,Computer Architecture,ECE,3,syllabus,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3CTE,Common Test Equipment,ECE,3,syllabus,9,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3CTT,Circuit Theory,ECE,3,syllabus,31,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3EM1,Electrical Machines - I,ECE,3,syllabus,59,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3INM,Instrumentation,ECE,3,syllabus,41,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3MA3,Engineering Mathematics - III and Statistics,ECE,3,syllabus,82,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC3SGS,Signals & Systems,ECE,3,syllabus,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC4CNT,Computer Networks,ECE,4,syllabus,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC4DSD,Digital System Design,ECE,4,syllabus,29,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC4DSP,Digital Signal Processing,ECE,4,syllabus,33,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC4EM2,Electrical Machines II,ECE,4,syllabus,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC4PPM,Principles & Practices of Management,ECE,4,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC4PTS,Probability Theory and Stochastic Process,ECE,4,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5ADC,Analog and Digital Communication,ECE,5,syllabus,48,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5CSS,Control Systems,ECE,5,syllabus,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5EMW,Electromagnetic Waves,ECE,5,syllabus,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5EPS,Electrical Power System,ECE,5,syllabus,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5ITC,Information Theory and Coding,ECE,5,syllabus,38,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5MCS,Advanced Microcontrollers,ECE,5,syllabus,50,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC5UST,Introduction to Underwater Sonic Transmissions,ECE,5,syllabus,6,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC6ACS,Analog Circuits,ECE,6,syllabus,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC6APM,AUTOMATED POWER MANAGEMENT SYSTEM,ECE,6,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC6ATP,Antenna Theory and Propagation,ECE,6,syllabus,36,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC6EBS,Advanced Embedded Systems,ECE,6,syllabus,25,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC6PES,Power Electronics,ECE,6,syllabus,47,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC7AIM,Artificial Intelligence and Machine Learning,ECE,7,syllabus,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC7BSI,BASICS OF SYSTEM INTERFACE,ECE,7,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC7IOT,Internet of Things,ECE,7,syllabus,18,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC7MTR,Microwave Theory and Radar,ECE,7,syllabus,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC7SDR,Software Defined Radio,ECE,7,syllabus,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8MEG,Marine Engineering,ECE,8,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8NAR,Principles of Naval Architecture,ECE,8,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8NBC,"Nuclear, Biological, Chemical Damage Control and Fire Fighting",ECE,8,syllabus,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8NGN,Naval Watch Keeping and General Navigation,ECE,8,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8PGD,Electrical Engineering and PGD,ECE,8,syllabus,45,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8SNW,Seamanship and Naval Warfare,ECE,8,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8STS,Sail Training Onboard STS,ECE,8,syllabus,9,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC8TOS,Theory of Safety,ECE,8,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME2BEE,Basics of Electrical and Electronics Engineering,ME,2,syllabus,100,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME2EDG,Engineering Drawing,ME,2,syllabus,28,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME2MA2,Engineering Mathematics II,ME,2,syllabus,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME2MT1,Manufacturing Technology I,ME,2,syllabus,79,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME2PH2,Engineering Physics II,ME,2,syllabus,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3BTD,Basic Thermodynamics,ME,3,syllabus,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3MA3,Engineering Mathematics III,ME,3,syllabus,70,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3MDG,Machine Drawing,ME,3,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3MEC,Engineering Mechanics,ME,3,syllabus,18,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3MSC,Material Science,ME,3,syllabus,36,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3MT2,Manufacturing Technology II,ME,3,syllabus,46,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME3PPM,Principles and Practices of Management,ME,3,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME4AMS,Advanced Material Science,ME,4,syllabus,26,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME4ATD,Applied Thermodynamics,ME,4,syllabus,36,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME4CAE,Computer-Aided Engineering and Modelling,ME,4,syllabus,21,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME4FMM,Fluid Mechanics and Fluid Machines,ME,4,syllabus,50,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME4MT3,Manufacturing Technology III,ME,4,syllabus,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME4SOM,Strength of Materials,ME,4,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME5FPC,Fluid Power Controls,ME,5,syllabus,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME5HMT,Heat and Mass Transfer,ME,5,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME5ICE,Internal Combustion Engines,ME,5,syllabus,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME5INC,Instrumentation and Controls,ME,5,syllabus,63,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME5KOM,Kinematics of Machines,ME,5,syllabus,38,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME5NVB,Noise and Vibration,ME,5,syllabus,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME6DM1,Design of Machine Elements I,ME,6,syllabus,47,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME6MTR,Mechatronics and Microprocessors,ME,6,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME6RAC,Refrigeration and Air-Conditioning,ME,6,syllabus,33,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME6SMT,Simulation Techniques (CFD & FEA),ME,6,syllabus,18,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME6TOM,Theory of Machines,ME,6,syllabus,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME7AIM,Introduction to AI & Machine Learning,ME,7,syllabus,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME7DM2,Design of Machine Elements II,ME,7,syllabus,21,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME7RAM,Robotics and Automation,ME,7,syllabus,23,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME7TMC,Turbomachinery,ME,7,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8MEG,Marine Engineering,ME,8,syllabus,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8NAR,Principles of Naval Architecture,ME,8,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8NBC,"Nuclear, Biological and Chemical Damage Control & Fire Fighting",ME,8,syllabus,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8NWK,Naval Watch Keeping including General Navigation,ME,8,syllabus,31,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8PGD,"Electrical Engineering, Power Generation and Distribution",ME,8,syllabus,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8SNW,Seamanship and Naval Warfare,ME,8,syllabus,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8STS,Sail Training Onboard STS,ME,8,syllabus,9,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8TOS,Theory of Safety,ME,8,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+SC1NS1,Nautical Sciences I,ACE / ECE,1,syllabus,26,<APPROVING_OFFICER>,<DD MMM YYYY>
+SC2NS2,Nautical Sciences II,ACE / ECE,2,syllabus,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+SC3NS3,Nautical Sciences - III,ACE / ECE / ME,3,syllabus,10,<APPROVING_OFFICER>,<DD MMM YYYY>
+SC5TOS,Theory of Safety - III,ACE / ECE / ME,5,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+SC7NS6,Nautical Science - VI,ACE / ECE / ME,7,syllabus,10,<APPROVING_OFFICER>,<DD MMM YYYY>
+SS5SHT,Ship Handling Technology,ECE / ME,5,syllabus,47,<APPROVING_OFFICER>,<DD MMM YYYY>
+SS7SHR,Ship Handling Technology Refresher,ME,7,syllabus,28,<APPROVING_OFFICER>,<DD MMM YYYY>
+SS7SHT,Ship Handling Technology Refresher,ECE,7,syllabus,25,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX2BGN,BASIC OF NAVIGATION,ACE,2,syllabus,17,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX3SSP,SEAMANSHIP (I-III) REFRESHER,ACE,3,syllabus,5,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX4NR1,Nautical Regulations I,ACE,4,syllabus,10,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5CWK,Chart Work,ACE,5,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5GN1,General Navigation I,ACE,5,syllabus,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5NR2,Nautical Regulations II (Rule 11-19),ACE,5,syllabus,10,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5NS1,Nautical Studies I (Astronavigation),ACE,5,syllabus,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5NW1,Naval Watch Keeping I (OOD/OOW),ACE,5,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5SM1,Ship Manoeuvring Techniques - I (RelVel),ACE,5,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6CWK,Chart Work II,ACE,6,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6GN2,General Navigation II,ACE,6,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6NR3,Nautical Regulations III (Rule 20-41),ACE,6,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6NS2,Nautical Studies II (Astronavigation),ACE,6,syllabus,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6SM2,Ship Manoeuvring Techniques II (RelVel),ACE,6,syllabus,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6SS5,Seamanship V,ACE,6,syllabus,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX7GNR,General Navigation Refresher,ACE,7,syllabus,17,<APPROVING_OFFICER>,<DD MMM YYYY>
+AE5UWT,Introduction to Underwater Sonic Transmissions,ECE,5,name match,6,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSC102,Engineering Mathematics - I,ACE / ECE / ME,1,name match,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSC103,Engineering Physics - I,ACE / ECE / ME,1,name match,68,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSC104,Engineering Chemistry,ACE / ECE / ME,1,name match,86,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSC202,Engineering Mathematics - II,ACE / ECE / ME,2,name match,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSC203,Engineering Physics - II,ACE / ECE / ME,2,name match,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSL302,Engineering Mathematics - III & Statistics,ACE / ECE,3,name match,78,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSM302,Engineering Mathematics - III,ACE / ECE / ME,3,name match,70,<APPROVING_OFFICER>,<DD MMM YYYY>
+BSM401,Probability and Statistics,ACE / ECE / ME,4,unmatched,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC2EGP,Engineering Graphics,ACE / ECE / ME,2,name match,48,<APPROVING_OFFICER>,<DD MMM YYYY>
+EC6SDR,Software Defined Radio,ECE,6,name match,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESC105,Computer Programming,ACE / ECE / ME,1,name match,31,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESC106,Engineering Drawing - I,ME,1,name match,48,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESC204,Engineering Drawing - II,ME,2,name match,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESC205,Manufacturing Technology,ME,2,name match,77,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESC206,Basics of Electrical Engineering,ECE,2,name match,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESL303,Engineering Mechanics,ME,3,name match,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESL304,Basics of Mechanical Engineering,ACE / ECE,3,name match,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESL305,Electrical Machines - I,ACE / ECE,3,name match,59,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESL401,Electrical Machines - II,ACE / ECE,4,name match,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESM303,Engineering Mechanics,ME,3,name match,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESM304,Basic Electronic Engineering,ACE / ECE / ME,3,unmatched,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+ESM501,Elements of Electrical Machines,ACE / ECE,5,name match,71,<APPROVING_OFFICER>,<DD MMM YYYY>
+HSC101,Communicative English - I,ACE / ECE / ME,1,name match,31,<APPROVING_OFFICER>,<DD MMM YYYY>
+HSC201,Communicative English - II,ACE / ECE / ME,2,name match,30,<APPROVING_OFFICER>,<DD MMM YYYY>
+HSC301,Military History & Maritime Heritage,ACE / ECE / ME,3,name match,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+HSC801,Principles and Practices of Management,ACE / ECE / ME,8,name match,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+HSX601,Operations Research,ACE / ECE / ME,6,unmatched,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+MCC107,Environmental Sciences,ACE / ECE / ME,1,name match,4,<APPROVING_OFFICER>,<DD MMM YYYY>
+MCL711,TECHNICAL PAPER WRITING,ACE / ECE / ME,7,unmatched,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+MCL712,PCB MANUFACTURING AND FAULT FINDING,ACE / ECE / ME,7,unmatched,29,<APPROVING_OFFICER>,<DD MMM YYYY>
+MCL813,Basics of system Interfacing,ACE / ECE / ME,8,unmatched,25,<APPROVING_OFFICER>,<DD MMM YYYY>
+MCL814,INTRODUCTION TO SATELLITE,ACE / ECE / ME,8,unmatched,18,<APPROVING_OFFICER>,<DD MMM YYYY>
+ME8NGN,Naval Watch Keeping including General Navigation,ACE / ECE / ME,8,name match,40,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL507,Instrumentation,ECE,5,name match,41,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL508,Electrical Material Science,ECE / ME,5,name match,23,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL509,Thermodynamics,ME,5,name match,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL510,Fluid Power Controls,ME,5,name match,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL607,Power Electronics and Drives,ECE,6,name match,65,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL608,Micro Electro Mechanical Systems,ACE / ECE / ME,6,unmatched,54,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL609,Engineering Machine Drawing,ME,6,name match,41,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL706,Power Systems & Fault Analysis,ACE / ECE / ME,7,unmatched,63,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL707,Elements of Naval Architecture,ACE / ECE / ME,7,name match,38,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL708,CAE & Modelling,ACE / ECE / ME,7,unmatched,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL709,Introduction to Soft Computing,ACE / ECE / ME,7,unmatched,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL804,Elements of Marine Engineering,ACE / ECE / ME,8,name match,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL805,Introduction to Artificial Intelligence,ACE / ECE / ME,8,unmatched,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL806,Introduction to Big Data Analytics,ACE / ECE / ME,8,unmatched,16,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEL807,Operations Research,ACE / ECE / ME,8,unmatched,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM507,Advanced Material Science,ME,5,name match,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM508,Fluid Power Controls,ME,5,name match,14,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM509,Operation Research,ACE / ECE / ME,5,unmatched,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM510,Additive Manufacturing,ACE / ECE / ME,5,unmatched,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM608,Refrigeration and Air Conditioning,ME,6,name match,33,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM707,Noise and Vibration,ME,7,name match,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEM805,Wind and Solar Energy Systems,ACE / ECE / ME,8,unmatched,18,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX507,Nautical Studies - I,ACE,5,name match,33,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX509,General Navigation - I,ACE,5,name match,53,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX610,General Navigation - II,ACE,6,name match,55,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX611,Seamanship,ACE,6,name match,60,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX710,Introduction to Machine Learning,ACE / ECE / ME,7,name match,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX711,,ACE / ECE / ME,7,unmatched,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX712,Nautical Studies - II,ACE,7,name match,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+OEX713,Gen Nav / Chart Work Practical,ACE / ECE / ME,7,unmatched,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL306,Electronic Devices,ACE / ECE,3,name match,30,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL402,Signals and Systems,ACE / ECE,4,name match,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL403,Probability Theory and Stochastic Process,ACE / ECE,4,name match,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL404,Digital System Design,ACE / ECE,4,name match,29,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL405,Network Theory,ACE / ECE / ME,4,unmatched,31,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL406,Computer Architecture,ACE / ECE,4,name match,44,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL501,Analog Communication,ECE,5,name match,21,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL502,Digital Signal Processing,ACE / ECE,5,name match,33,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL503,Electromagnetic Waves,ACE / ECE,5,name match,36,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL504,Computer Networks,ECE,5,name match,49,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL601,Digital Communication,ECE,6,name match,79,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL602,Microcontrollers,ACE,6,name match,99,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL603,Analog Circuits,ACE / ECE,6,name match,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL604,Automatic Control Systems,ECE,6,name match,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCL701,Electronic Measurement and Design Workshop,ACE / ECE / ME,7,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM305,Material Science,ME,3,name match,36,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM306,Manufacturing Technology - II,ME,3,name match,40,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM402,Fluid Mechanics and Fluid Machines,ME,4,name match,37,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM403,Fluid Mechanics and Fluid Machinery Laboratory,ACE / ECE / ME,4,unmatched,19,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM404,Manufacturing Technology - III,ME,4,name match,32,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM405,Thermodynamics,ME,4,name match,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM406,Strength of Materials,ME,4,name match,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM502,Kinematics and Theory of Machines,ME,5,name match,46,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM503,Applied Thermodynamics,ME,5,name match,51,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM601,Design of Machine Elements - I,ME,6,name match,47,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM602,Heat Transfer,ME,6,name match,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM603,Instrumentation and Controls,ME,6,name match,63,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM604,CAE and Modelling,ACE / ECE / ME,6,unmatched,27,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCM701,Design of Machine Elements - II,ME,7,name match,21,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCX501,Analog and Digital Communication,ECE,5,name match,48,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCX604,Control Systems,ECE,6,name match,39,<APPROVING_OFFICER>,<DD MMM YYYY>
+PCX701,Electronic Design Workshop & Mini Project,ACE / ECE / ME,7,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL505,Information Theory and Coding,ACE / ECE,5,name match,40,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL506,Architecture for Digital Signal Processors,ACE / ECE / ME,5,unmatched,10,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL605,Antenna and Propagation,ECE,6,name match,56,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL606,Adaptive Signal Processing,ACE / ECE / ME,6,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL702,Microwave Theory and Radar,ACE / ECE,7,name match,37,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL703,Embedded Systems,ACE,7,name match,45,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL704,Introduction to Machine Learning,ACE / ECE / ME,7,name match,72,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL705,Mobile Communication Network,ACE / ECE / ME,7,unmatched,46,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL802,Optical Communications,ACE / ECE / ME,8,unmatched,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEL803,Wireless Sensor Networks,ACE / ECE / ME,8,unmatched,29,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM504,Engineering Machine Drawing,ME,5,name match,43,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM505,Tribology,ACE / ECE / ME,5,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM506,Composite Materials,ACE / ECE / ME,5,unmatched,13,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM605,Theory of Machines - II,ME,6,name match,24,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM606,Automobile Engineering,ACE / ECE / ME,6,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM607,Design of Transmission System,ACE / ECE / ME,6,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM702,Mechatronics and Microprocessors,ME,7,name match,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM703,IC Engines,ACE / ECE / ME,7,unmatched,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM704,Microprocessors in Automation,ACE / ECE / ME,7,unmatched,22,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM705,Robotics,ACE / ECE / ME,7,unmatched,23,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM706,Introduction to Machine Learning,ACE / ECE / ME,7,name match,69,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM802,Turbo Machinery,ACE / ECE / ME,8,unmatched,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEM803,Introduction to Big Data Analytics,ACE / ECE / ME,8,unmatched,16,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEX704,Power System Engineering,ACE,7,name match,46,<APPROVING_OFFICER>,<DD MMM YYYY>
+PEX706,Optical Communications,ACE / ECE / ME,7,unmatched,15,<APPROVING_OFFICER>,<DD MMM YYYY>
+SPL-ETHOS,,ACE / ECE / ME,,unmatched,1,<APPROVING_OFFICER>,<DD MMM YYYY>
+SPL-EVENTS,,ACE / ECE / ME,,unmatched,3,<APPROVING_OFFICER>,<DD MMM YYYY>
+SPL-LEAD,,ACE / ECE / ME,,unmatched,1,<APPROVING_OFFICER>,<DD MMM YYYY>
+SPL-OPS,,ACE / ECE / ME,,unmatched,1,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5NWE,Naval Watch Keeping - I (OOD/OOW),ACE,5,name match,20,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5ROR,Nautical Regulations - II (Rule 11-19),ACE,5,name match,10,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX5RVL,Ship Manoeuvring Techniques - I (RELVEL),ACE,5,name match,16,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6CHW,Chart Work II (P),ACE,6,name match,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6NWA,General Navigation - II,ACE,6,name match,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6NWB,Nautical Studies - II (Astronavigation),ACE,6,name match,11,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6ROR,Nautical Regulations - III (Rule 20-41),ACE,6,name match,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX6SSP,Seamanship V,ACE,6,name match,12,<APPROVING_OFFICER>,<DD MMM YYYY>
+SX7NWA,General Navigation Refresher,ACE,7,name match,17,<APPROVING_OFFICER>,<DD MMM YYYY>

@@ -16,6 +16,7 @@ BASE_DIR          = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_PROFILES_DIR = os.path.join(BASE_DIR, "user_profiles")
 sys.path.insert(0, BASE_DIR)
 from theme import inject_theme_polish
+from vark_support import get_vark_style, find_textbook_figures, render_vark_extras
 
 # 1. Fetch values from session state so the variables are defined
 selected_subject = st.session_state.get("selected_subject", "—")
@@ -87,12 +88,22 @@ def load_emb_model():
 ollama_client = get_ollama_client()
 
 # ── Text model (one place to change it) ───────────────────────────────────────
-CHAT_MODEL = "deepseek-r1:14b"
+CHAT_MODEL = "llama3.2:3b-instruct-q4_K_M"
 VISION_MODEL = "qwen3-vl:8b"   # reads images & handwriting
-CHAT_THINK = False   # False = answer starts immediately; True = model reasons first (slower)
+CHAT_THINK = False   # only used by reasoning models (deepseek-r1 / qwen3); False = answer starts immediately
+
+# Only these model families understand Ollama's `think` switch. Others (e.g.
+# llama3.2) have no reasoning mode and Ollama can reject the argument, so it
+# is left out for them.
+_THINK_MODELS = ("deepseek-r1", "qwen3")
 
 def _llm_chat(**kw):
-    """ollama chat call with think on/off; falls back if the ollama package is too old."""
+    """ollama chat call. Passes think=CHAT_THINK only to deepseek-r1 / qwen3
+    models (so qwen3-vl handwriting still skips thinking) and omits it for
+    every other model; falls back if the ollama package is too old."""
+    model_name = str(kw.get("model", "")).lower()
+    if not any(tag in model_name for tag in _THINK_MODELS):
+        return ollama_client.chat(**kw)
     try:
         return ollama_client.chat(think=CHAT_THINK, **kw)
     except TypeError:
@@ -252,7 +263,7 @@ def get_oral_board_prompt():
 
 
 
-# ── DeepSeek-R1 question-type router ─────────────────────────────────────────
+# ── Question-type router (numerical vs theoretical) ──────────────────────────
 import re as _re
 
 def detect_question_type(query: str) -> str:
@@ -982,6 +993,42 @@ def _get_faiss_context_multi(prompt, top_k=3):
     return combined, page, subject, manual, s_name
 
 
+def _top_pages(prompt, top_k=3):
+    """Book pages of the top-k retrieved chunks (best first) — used for diagrams."""
+    try:
+        s_name = selected_subject.replace(" ", "_").lower()
+        idx_p  = os.path.join(folder, f"{s_name}_faiss.index")
+        doc_p  = os.path.join(folder, f"{s_name}_doc.json")
+        if not os.path.exists(idx_p):
+            return []
+        idx = faiss.read_index(idx_p)
+        q_v = emb_model.encode([prompt]).astype('float32')
+        faiss.normalize_L2(q_v)
+        _, I = idx.search(q_v, top_k)
+        with open(doc_p) as f:
+            doc_map = json.load(f)
+        pages = []
+        for i in I[0]:
+            e = doc_map.get(str(i), "")
+            p = e.get("page") if isinstance(e, dict) else None
+            if p and p not in pages:
+                pages.append(p)
+        return pages
+    except Exception:
+        return []
+
+
+def _vark_extras(prompt, subject, manual, stem):
+    """Learning-style info saved with each answer (see vark_support.py)."""
+    try:
+        figs = find_textbook_figures(BASE_DIR, selected_term, subject or selected_subject,
+                                     manual, stem, _top_pages(prompt))
+    except Exception:
+        figs = []
+    return {"style": get_vark_style(st.session_state.get("username", "")),
+            "subject": subject or selected_subject, "figures": figs}
+
+
 def run_query(prompt):
 
     s_name = selected_subject.replace(" ", "_").lower()
@@ -992,6 +1039,7 @@ def run_query(prompt):
     search_q  = f"{prompt}\n{note_text[:1500]}" if note_text else prompt
     note_part = (f"\n\nCadet's handwritten note (transcribed):\n{note_text}" if note_text else "")
 
+    vark_extras = None
     with st.chat_message("assistant"):
         start_time = time.time()
         # A question about an uploaded note is never answered from cache
@@ -1003,6 +1051,8 @@ def run_query(prompt):
             st.session_state.current_cache_id = c_id
             # Store topic even on cache hit
             ctx, page, subject, manual, stem = _get_faiss_context(prompt)
+            vark_extras = _vark_extras(prompt, subject, manual, stem)
+            render_vark_extras(full_resp, prompt, vark_extras, f"vk{len(st.session_state.messages)}")
             if ctx:
                 st.session_state.chatbot_context_store.setdefault(stem, [])
                 if ctx not in st.session_state.chatbot_context_store[stem]:
@@ -1093,6 +1143,9 @@ def run_query(prompt):
                     render_message(full_resp)
                     st.session_state.current_cache_id = (
                         None if note_text else save_to_cache(prompt, full_resp))
+                    vark_extras = _vark_extras(search_q, subject, manual, stem)
+                    render_vark_extras(full_resp, prompt, vark_extras,
+                                       f"vk{len(st.session_state.messages)}")
                 except Exception:
                     thinking_slot.empty()
                     stream_slot.empty()
@@ -1110,7 +1163,8 @@ def run_query(prompt):
                 st.session_state.messages.append({"role": "assistant", "content": full_resp})
                 return
         st.caption(f"⏱️ Response Time: {time.time()-start_time:.2f}s")
-        st.session_state.messages.append({"role": "assistant", "content": full_resp})
+        st.session_state.messages.append({"role": "assistant", "content": full_resp,
+                                          "vark": vark_extras})
 
     # ── Track question asked ──────────────────────────────────────────────────
     if prompt not in st.session_state.chatbot_topics_asked:
@@ -1814,12 +1868,16 @@ else:
     )
 
     # Render existing messages
-    for msg in st.session_state.messages:
+    for _mi, msg in enumerate(st.session_state.messages):
         with st.chat_message(msg["role"]):
             if msg["role"] == "user" and msg.get("reask_label"):
                 st.caption(f"🔄 *Re-asking with {msg['reask_label']} — adjusting for your rating*")
             if msg["role"] == "assistant":
                 render_message(msg["content"])
+                if msg.get("vark"):
+                    _q = next((m["content"] for m in reversed(st.session_state.messages[:_mi])
+                               if m["role"] == "user"), "")
+                    render_vark_extras(msg["content"], _q, msg["vark"], f"vk{_mi}")
             else:
                 st.write(msg["content"])
 

@@ -7,7 +7,7 @@ st.set_page_config(page_title="IEAS - Study Materials", layout="wide",
 BASE_DIR          = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_PROFILES_DIR = os.path.join(BASE_DIR, "user_profiles")
 sys.path.insert(0, BASE_DIR)
-from subject_catalog import get_ready_subjects, _nk, find_term_pdfs, pdf_matches_subject
+from subject_catalog import build_subject_manuals, _nk, find_term_pdfs, pdf_matches_subject
 from theme import inject_theme_polish
 
 if "role" not in st.session_state or st.session_state.role != "student":
@@ -153,10 +153,11 @@ for fname, full in find_term_pdfs(BASE_DIR, selected_term):
     display = os.path.splitext(fname.replace("_", " ").replace("-", " "))[0].title()
     pdf_entries.append((display, fname, full))
 
-# ── Filter to manuals whose subject has BOTH an indexed textbook AND question-
-# bank coverage for this term (subject_catalog.get_ready_subjects) — keeps
-# Study Materials consistent with what the Adaptive Quiz can actually serve.
-_ready_subjects = get_ready_subjects(BASE_DIR, selected_term)
+# ── Filter to manuals whose subject has an indexed textbook for this term
+# (subject_catalog.build_subject_manuals) — deliberately not gated on quiz-
+# bank coverage, so a cadet can read any book an instructor has uploaded and
+# indexed even before an admin has added quiz questions for it.
+_ready_subjects = build_subject_manuals(BASE_DIR, selected_term)
 
 def _pdf_is_ready(fname: str) -> bool:
     for subj, manuals in _ready_subjects.items():

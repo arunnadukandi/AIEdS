@@ -49,10 +49,25 @@ os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+def _point_pytesseract_at_binary(pytesseract):
+    """Windows installers do not add Tesseract to PATH; look in the usual folders."""
+    import shutil
+    if os.name != "nt" or shutil.which("tesseract"):
+        return
+    for base in (os.environ.get("ProgramFiles", r"C:\Program Files"),
+                 os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
+                 os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs")):
+        exe = os.path.join(base, "Tesseract-OCR", "tesseract.exe")
+        if os.path.isfile(exe):
+            pytesseract.pytesseract.tesseract_cmd = exe
+            return
+
+
 def tesseract_available():
     """True if pytesseract is installed and the tesseract binary runs."""
     try:
         import pytesseract
+        _point_pytesseract_at_binary(pytesseract)
         pytesseract.get_tesseract_version()
         return True
     except Exception:
@@ -91,6 +106,7 @@ def clean_text(text):
 def _ocr_png(png_bytes):
     """OCR one rendered page. Runs in a worker thread (tesseract is a subprocess)."""
     import pytesseract
+    _point_pytesseract_at_binary(pytesseract)
     from PIL import Image
     img = Image.open(io.BytesIO(png_bytes))
     return pytesseract.image_to_string(img, lang=OCR_LANG, config="--oem 1 --psm 3")
@@ -236,8 +252,9 @@ def build_index(pdf_path, subject_name, manual_name, term_dir, file_stem, embedd
     chunks = chunk_pages(pages, subject_name, manual_name)
     if not chunks:
         hint = ("" if stats["ocr_available"] else
-                " Tesseract OCR is not installed — run: sudo apt install -y tesseract-ocr "
-                "and pip install pytesseract pillow.")
+                " Tesseract OCR is not installed — " + ("install it from https://github.com/UB-Mannheim/tesseract/wiki "
+                "(default folder) and run: pip install pytesseract pillow." if os.name == "nt" else
+                "run: sudo apt install -y tesseract-ocr and pip install pytesseract pillow."))
         raise ValueError(f"No readable text found in '{os.path.basename(pdf_path)}'.{hint}")
 
     _p(0.88, f"Embedding {len(chunks)} chunks")
