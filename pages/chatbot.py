@@ -993,8 +993,12 @@ def _get_faiss_context_multi(prompt, top_k=3):
     return combined, page, subject, manual, s_name
 
 
-def _top_pages(prompt, top_k=3):
-    """Book pages of the top-k retrieved chunks (best first) — used for diagrams."""
+FIG_MIN_SCORE = 0.55    # cosine similarity a page needs before its figures are shown
+PASSAGE_MIN_SCORE = 0.35
+
+
+def _top_hits(prompt, top_k=3):
+    """[(page, score, text)] of the top-k retrieved chunks, best first."""
     try:
         s_name = selected_subject.replace(" ", "_").lower()
         idx_p  = os.path.join(folder, f"{s_name}_faiss.index")
@@ -1004,29 +1008,34 @@ def _top_pages(prompt, top_k=3):
         idx = faiss.read_index(idx_p)
         q_v = emb_model.encode([prompt]).astype('float32')
         faiss.normalize_L2(q_v)
-        _, I = idx.search(q_v, top_k)
+        D, I = idx.search(q_v, top_k)
         with open(doc_p) as f:
             doc_map = json.load(f)
-        pages = []
-        for i in I[0]:
+        hits = []
+        for score, i in zip(D[0], I[0]):
             e = doc_map.get(str(i), "")
-            p = e.get("page") if isinstance(e, dict) else None
-            if p and p not in pages:
-                pages.append(p)
-        return pages
+            if isinstance(e, dict) and e.get("page"):
+                hits.append((e["page"], float(score), e.get("text", "")))
+        return hits
     except Exception:
         return []
 
 
 def _vark_extras(prompt, subject, manual, stem):
-    """Learning-style info saved with each answer (see vark_support.py)."""
+    """Learning aids saved with each answer (see vark_support.py)."""
+    hits = _top_hits(prompt)
+    fig_pages = []
+    for p, sc, _ in hits:
+        if sc >= FIG_MIN_SCORE and p not in fig_pages:
+            fig_pages.append(p)
     try:
         figs = find_textbook_figures(BASE_DIR, selected_term, subject or selected_subject,
-                                     manual, stem, _top_pages(prompt))
+                                     manual, stem, fig_pages[:1]) if fig_pages else []
     except Exception:
         figs = []
+    passages = [(p, t) for p, sc, t in hits if sc >= PASSAGE_MIN_SCORE][:2]
     return {"style": get_vark_style(st.session_state.get("username", "")),
-            "subject": subject or selected_subject, "figures": figs}
+            "subject": subject or selected_subject, "figures": figs, "passages": passages}
 
 
 def run_query(prompt):
@@ -1143,7 +1152,7 @@ def run_query(prompt):
                     render_message(full_resp)
                     st.session_state.current_cache_id = (
                         None if note_text else save_to_cache(prompt, full_resp))
-                    vark_extras = _vark_extras(search_q, subject, manual, stem)
+                    vark_extras = _vark_extras(prompt, subject, manual, stem)
                     render_vark_extras(full_resp, prompt, vark_extras,
                                        f"vk{len(st.session_state.messages)}")
                 except Exception:

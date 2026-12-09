@@ -5,11 +5,10 @@ After the text answer, pages/chatbot.py calls render_vark_extras(), which shows
 the cadet's preferred learning aids first and the rest in a "More ways to learn"
 expander:
 
-  Aural       🔊 Listen button: reads the answer aloud with the browser's
-              built-in speech (Web Speech API) — works offline on the LAN.
-  Visual      textbook diagrams for the question (large) + video links
-  Kinesthetic video links + a hands-on "try it" nudge toward the practice quiz
-  Read/Write  the answer as downloadable notes
+  A row of buttons under each answer — 📖 Textbook passage, 📐 Diagrams (only
+  when a captioned figure is on a closely matching page), 🔊 Listen (browser
+  speech, works offline), 🎬 Videos, 📝 Notes. Nothing opens until the cadet
+  picks one; the options that suit the cadet's VARK style are starred.
 
 Textbook diagrams (find_textbook_figures) are shown to every cadet: the figures
 on the textbook pages that the answer was retrieved from, cut out of the book
@@ -35,7 +34,10 @@ VIDEO_LIBRARY_PATH = os.path.join(BASE_DIR, "video_library.json")
 VARK_STYLES = {"V": "Visual", "A": "Aural", "R": "Read/Write", "K": "Kinesthetic"}
 VARK_ICONS = {"V": "👁️", "A": "🎧", "R": "📝", "K": "🛠️"}
 
-MAX_FIGURES = 3          # figures shown per answer
+MAX_FIGURES = 2          # figures shown per answer
+MAX_FIG_PAGE_SHARE = 0.5 # a "figure" bigger than half the page is a page of text
+FIG_IMG_WIDTH = 420      # px on screen
+FIG_CAPTION_RE = re.compile(r"\b(fig(ure)?\.?\s*\d+)", re.I)
 MIN_FIG_SIDE = 80        # px (PDF points) — smaller images are icons/logos
 FIG_ZOOM = 2.0           # render scale for cut-out figures
 
@@ -126,7 +128,9 @@ _STOP = set("""a an and the of in on for to with by from as at or is are be it i
 what why how when which who whom does do did can could should would will explain
 describe define state derive find give show write list between difference using use
 about this that these those me my i you your please briefly detail details example
-examples""".split())
+examples different difference differ compare comparison versus vs work works working
+mean meaning important importance advantages disadvantages types type part parts basic basics
+introduction lecture chapter""".split())
 
 
 def _nk(s):
@@ -182,7 +186,8 @@ def find_videos(question, subject, stream="", term="", limit=3):
             continue
         kw = sum(n for k, n in e["kws"] if k in q)
         topic = len(q_toks & e["topic_toks"])
-        if not kw and not topic:
+        # need a keyword phrase from the question, or 2+ shared topic words
+        if not kw and topic < 2:
             continue
         score = kw + 0.75 * topic
         if subj_toks and e["course_toks"] and subj_toks & e["course_toks"]:
@@ -247,11 +252,12 @@ def _page_figures(pdf_path, page_no, mtime):
             for r in page.get_image_rects(img[0]):
                 if r.width >= MIN_FIG_SIDE and r.height >= MIN_FIG_SIDE:
                     rects.append(fitz.Rect(r))
-        # Scanned page: one image covering the whole page = no separable figure
-        # -> show the whole scanned page instead.
-        if len(rects) == 1 and rects[0].get_area() > 0.8 * pr.get_area():
-            pix = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5))
-            return [pix.tobytes("png")]
+        # Only pages that actually carry a figure caption ("Fig. 3.2", "Figure 4")
+        if not FIG_CAPTION_RE.search(page.get_text("text") or ""):
+            return out
+        # Scanned page (one image covering most of the page) has no separable
+        # figure: show nothing rather than a whole page of text.
+        rects = [r for r in rects if r.get_area() < MAX_FIG_PAGE_SHARE * pr.get_area()]
         # Vector diagrams: merge nearby drawing boxes into figure regions
         boxes = [fitz.Rect(d["rect"]) for d in page.get_drawings()
                  if d["rect"].width > 2 or d["rect"].height > 2]
@@ -277,7 +283,8 @@ def _page_figures(pdf_path, page_no, mtime):
                     break
         for reg in regions:
             # skip table rules / underlines: thin or page-wide horizontal strips
-            if reg.width >= MIN_FIG_SIDE and reg.height >= MIN_FIG_SIDE and reg.get_area() < 0.9 * pr.get_area():
+            if (reg.width >= MIN_FIG_SIDE and reg.height >= MIN_FIG_SIDE
+                    and reg.get_area() < MAX_FIG_PAGE_SHARE * pr.get_area()):
                 rects.append(reg)
         # drop regions inside other regions
         rects = [r for r in rects if not any(o != r and o.contains(r) for o in rects)]
@@ -305,10 +312,6 @@ def find_textbook_figures(base_dir, term, subject, manual, stem, pages):
                 got = _page_figures(pdf_path, int(p), os.path.getmtime(pdf_path))
             except Exception:
                 got = []
-        if not got:   # old indexer's page renders (0-based page number in name)
-            old = os.path.join(base_dir, "static", "images", stem or "", f"pg{int(p) - 1}_visual.png")
-            if os.path.exists(old):
-                got = [old]
         for g in got:
             figs.append((g, f"Textbook figure — page {p}"))
             if len(figs) >= MAX_FIGURES:
@@ -316,64 +319,82 @@ def find_textbook_figures(base_dir, term, subject, manual, stem, pages):
     return figs
 
 
-def render_figures(figs, large=False):
+def render_figures(figs):
     if not figs:
+        st.caption("📐 No diagram in the textbook matches this question closely enough.")
         return
-    st.markdown("**📐 Diagrams from your textbook**")
-    if large or len(figs) == 1:
-        for img, cap in figs:
-            st.image(img, caption=cap, use_container_width=True)
-    else:
-        cols = st.columns(len(figs))
-        for c, (img, cap) in zip(cols, figs):
-            with c:
-                st.image(img, caption=cap, use_container_width=True)
+    cols = st.columns(len(figs))
+    for c, (img, cap) in zip(cols, figs):
+        with c:
+            st.image(img, caption=cap, width=FIG_IMG_WIDTH)
+
+
+def render_passages(passages):
+    """The textbook text the answer was drawn from, with page numbers."""
+    if not passages:
+        st.caption("📖 No textbook passage was found for this question.")
+        return
+    for page, text in passages:
+        t = re.sub(r"---\s*SOURCE:.*?---", "", text or "").strip()
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+        st.markdown(f"<div style='font-size:14px;line-height:1.5;max-height:220px;overflow-y:auto;"
+                    f"padding:8px 12px;border-left:3px solid rgba(201,164,92,0.6);"
+                    f"background:rgba(8,14,10,0.55);margin-bottom:8px;'>"
+                    f"<b>Page {page}</b><br>{html.escape(t[:1500])}</div>",
+                    unsafe_allow_html=True)
 
 
 # ── Everything after the answer text ──────────────────────────────────────────
+_OPTIONS = {          # option label -> VARK code it suits best
+    "📖 Textbook": "R",
+    "📐 Diagrams": "V",
+    "🔊 Listen":   "A",
+    "🎬 Videos":   "K",
+    "📝 Notes":    "R",
+}
+
+
 def render_vark_extras(answer_md, question, extras, key):
-    """extras: dict saved on the chat message —
-       {"style", "subject", "figures": [(img, caption)]}"""
+    """Compact row of buttons under each answer; the cadet opens what they want.
+    extras: {"style", "subject", "figures": [(img, caption)], "passages": [(page, text)]}
+    The cadet's own learning style is marked with a ★ and listed first.
+    Nothing is opened until the cadet picks a button."""
     style = extras.get("style", "")
     subject = extras.get("subject", "")
     figs = extras.get("figures") or []
+    passages = extras.get("passages") or []
 
-    def aural():
+    opts = [o for o in _OPTIONS if o != "📐 Diagrams" or figs]
+    if style == "R":
+        pref = ["📖 Textbook", "📝 Notes"]
+    elif style == "V":
+        pref = ["📐 Diagrams", "🎬 Videos"] if figs else ["🎬 Videos"]
+    elif style == "A":
+        pref = ["🔊 Listen"]
+    elif style == "K":
+        pref = ["🎬 Videos"]
+    else:
+        pref = []
+    ordered = [o for o in pref if o in opts] + [o for o in opts if o not in pref]
+    labels = {o: (f"★ {o}" if o in pref else o) for o in ordered}
+
+    hint = (f"★ suits your learning style ({vark_label(style)})" if style else "")
+    choice = st.pills("Learn more", ordered, format_func=lambda o: labels.get(o, o),
+                      selection_mode="single", default=None, key=f"{key}_pick",
+                      label_visibility="collapsed", help=hint or None)
+    if hint and not choice:
+        st.caption(hint)
+    if choice == "📖 Textbook":
+        render_passages(passages)
+    elif choice == "📐 Diagrams":
+        render_figures(figs)
+    elif choice == "🔊 Listen":
         render_speaker_button(answer_md, f"{key}_a")
-
-    def visual(large):
-        render_figures(figs, large=large)
+    elif choice == "🎬 Videos":
         render_video_links(question, subject)
-
-    def kin():
-        render_video_links(question, subject)
-        st.info("🛠️ Try it yourself: work a similar problem on paper, then take the "
-                "practice quiz below to check your understanding.")
-
-    def readwrite():
+        if style == "K":
+            st.caption("🛠️ Then try a similar problem yourself and take the practice quiz below.")
+    elif choice == "📝 Notes":
         st.download_button("📝 Download this answer as notes",
                            data=f"# {question}\n\n{answer_md}\n",
                            file_name="aieds_notes.md", mime="text/markdown", key=f"{key}_dl")
-
-    if style:
-        st.markdown(f"<p style='font-family:Cinzel,serif;font-size:11px;letter-spacing:0.14em;"
-                    f"color:rgba(201,164,92,0.85);margin:8px 0 4px;'>{VARK_ICONS.get(style, '')} "
-                    f"For your learning style: {vark_label(style)}</p>", unsafe_allow_html=True)
-    if style == "A":
-        aural(); render_figures(figs)
-    elif style == "V":
-        visual(large=True)
-    elif style == "K":
-        render_figures(figs); kin()
-    elif style == "R":
-        readwrite(); render_figures(figs)
-    else:
-        render_figures(figs)
-
-    with st.expander("More ways to learn this"):
-        if style != "A":
-            aural()
-        if style not in ("V", "K"):
-            render_video_links(question, subject)
-        if style != "R":
-            readwrite()
