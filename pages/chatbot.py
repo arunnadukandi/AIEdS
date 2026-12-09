@@ -929,6 +929,29 @@ if "chatbot_topics_asked"  not in st.session_state: st.session_state.chatbot_top
 if "chatbot_context_store" not in st.session_state: st.session_state.chatbot_context_store = {}  # topic -> context snippets
 if "chatbot_mode"          not in st.session_state: st.session_state.chatbot_mode          = "standard"  # standard | oral | nautical
 
+# ── Top bar: back to dashboard / clear chat (no page refresh = no logout) ─────
+def _clear_chat():
+    st.session_state.messages = []
+    st.session_state.current_cache_id = None
+    st.session_state.trigger_reask = False
+    st.session_state.show_quiz_cta = False
+    st.session_state.chatbot_topics_asked = []
+    st.session_state.chatbot_context_store = {}
+    for k in [k for k in st.session_state.keys()
+              if str(k).startswith(("vk", "naut_img_", "naut_qp_", "chatbot_last_"))
+              or k in ("hw_note_text",)]:
+        st.session_state.pop(k, None)
+
+_tb_back, _tb_gap, _tb_clear = st.columns([1.3, 4, 1.1])
+with _tb_back:
+    if st.button("↩  Return to Dashboard", key="top_back_dashboard", use_container_width=True):
+        st.switch_page("pages/student.py")
+with _tb_clear:
+    if st.button("🧹  Clear chat", key="top_clear_chat", use_container_width=True,
+                 disabled=not st.session_state.messages):
+        _clear_chat()
+        st.rerun()
+
 is_empty = len(st.session_state.messages) == 0
 
 
